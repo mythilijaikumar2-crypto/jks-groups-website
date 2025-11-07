@@ -1,0 +1,668 @@
+/* ====================================
+   1. Global Styles & Variables
+   ==================================== */
+:root {
+    --primary-color: #3f51b5; /* Indigo/Blue for professionalism */
+    --secondary-color: #ff9800; /* Amber/Orange for accents */
+    --light-bg: #f5f5f5;
+    --dark-text: #333;
+    --dark-gradient: linear-gradient(135deg, #1a237e 0%, #121212 100%);
+    --soft-gradient: linear-gradient(135deg, rgba(240,244,248,0.97) 0%, rgba(217,226,236,0.97) 100%); 
+    --transition-speed: 0.3s;
+    --animation-delay: 0.15s;
+    --font-heading: 'Poppins', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-heading);
+    color: var(--dark-text);
+    background-color: var(--light-bg);
+    overflow-x: hidden;
+    /* Initial state for smooth JS page load transition */
+    opacity: 0; 
+}
+
+/* Smooth Transition for interactive elements */
+a, button, input, textarea, .card {
+    transition: all var(--transition-speed) ease-in-out;
+}
+
+/* ====================================
+   2. Custom Scrollbar Animation & Transition
+   ==================================== */
+/* Chrome, Safari, Edge */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #e0e0e0;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 5px;
+    /* Transition/Animation effect on hover */
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color); /* Changes color on hover */
+    box-shadow: 0 0 10px rgba(255,152,0,0.5);
+}
+
+
+/* ====================================
+   3. Navigation & Header
+   ==================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    padding: 15px 5%;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--dark-text);
+    padding: 8px 15px;
+    font-weight: 500;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Nav Link Hover Animation (Underline Effect) */
+.nav-links a::after {
+    /* underline animation removed per request (clear the underline) */
+    display: none;
+}
+
+/* Keep nav links visually distinct on hover/focus without the animated underline */
+.nav-links a:hover,
+.nav-links a:focus {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+/* Ensure the logo link doesn't show any underline and appears bold */
+.logo a {
+    text-decoration: none;
+    font-weight: 800;
+}
+
+/* ====================================
+   4. Home Page Background & Hero
+   ==================================== */
+#home {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(41, 41, 41, 0.95) 0%, rgba(50, 50, 50, 0.9) 100%),
+                url('images/construction1.svg') center/cover no-repeat fixed;
+    color: #ffffff;
+}
+
+/* Animated gradient overlay */
+#home::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        linear-gradient(45deg, 
+            rgba(255, 255, 255, 0.05) 0%,
+            transparent 40%,
+            rgba(255, 255, 255, 0.05) 60%,
+            transparent 100%);
+    animation: gradientMove 15s ease infinite;
+    z-index: 1;
+}
+
+/* Grid pattern overlay */
+#home::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    background-position: center center;
+    opacity: 0.5;
+    z-index: 2;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.1);
+    max-width: 800px;
+    margin: 0 20px;
+}
+
+.hero-content h1 {
+    margin-bottom: 20px;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero-content p {
+    color: #ffffff;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+@keyframes gradientMove {
+    0% {
+        transform: translateX(-50%) translateY(-50%) rotate(0deg);
+    }
+    50% {
+        transform: translateX(50%) translateY(50%) rotate(180deg);
+    }
+    100% {
+        transform: translateX(-50%) translateY(-50%) rotate(360deg);
+    }
+}
+
+/* Hero buttons styling */
+.hero-content .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 35px;
+    margin: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: #ffffff;
+    background: #ff6b00;
+    border-radius: 50px;
+    border: 2px solid #ff6b00;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    cursor: pointer;
+    min-width: 200px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.hero-content .btn:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(255, 107, 0, 0.4);
+    background: #ff8533;
+    border-color: #ff8533;
+    letter-spacing: 1px;
+}
+
+.hero-content .btn:active {
+    transform: scale(0.98) translateY(-2px);
+    box-shadow: 0 8px 15px rgba(255, 107, 0, 0.3);
+    background: #ff5500;
+    border-color: #ff5500;
+    transition: all 0.1s ease-out;
+}
+
+/* Page Transition Effects */
+.page-transitioning {
+    position: relative;
+}
+
+.page-transitioning::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    pointer-events: none;
+}
+
+/* Projects Loading Animation */
+.loading-projects::before {
+    content: 'Loading Projects...';
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 1.2rem;
+    z-index: 10000;
+    padding: 20px;
+    border-radius: 8px;
+    background: rgba(255, 107, 0, 0.9);
+    animation: fadeInOut 0.6s ease infinite alternate;
+}
+
+/* Contact Loading Animation */
+.loading-contact::before {
+    content: 'Opening Contact Form...';
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 1.2rem;
+    z-index: 10000;
+    padding: 20px;
+    border-radius: 8px;
+    background: rgba(0, 123, 255, 0.9);
+    animation: fadeInOut 0.6s ease infinite alternate;
+}
+
+@keyframes fadeInOut {
+    from { opacity: 0.7; }
+    to { opacity: 1; }
+}
+
+/* Button click ripple effect */
+.hero-content .btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content .btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s ease-out, height 0.3s ease-out;
+}
+
+.hero-content .btn:active::after {
+    width: 300px;
+    height: 300px;
+    opacity: 0;
+}
+
+.hero-content .btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+    );
+    transform: translateX(-100%);
+    transition: 0.6s;
+    z-index: -1;
+}
+
+.hero-content .btn:hover::before {
+    transform: translateX(100%);
+}
+
+/* Secondary button style */
+.hero-content .btn-secondary {
+    background: transparent;
+    border: 2px solid #ffffff;
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.15);
+}
+
+.hero-content .btn-secondary:hover {
+    background: #ffffff;
+    color: #333333;
+    border-color: #ffffff;
+    box-shadow: 0 15px 30px rgba(255, 255, 255, 0.3);
+}
+
+.hero-content .btn-secondary:active {
+    background: #f0f0f0;
+    border-color: #f0f0f0;
+    box-shadow: 0 8px 15px rgba(255, 255, 255, 0.2);
+}
+
+/* Button container */
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+    perspective: 1000px;
+}
+
+/* Button icons */
+.hero-content .btn i {
+    margin-right: 10px;
+    font-size: 1.2em;
+    transition: transform 0.3s ease;
+}
+
+.hero-content .btn:hover i {
+    transform: translateX(-3px) scale(1.1);
+}
+
+/* Add pulse animation to primary button */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 107, 0, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(255, 107, 0, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 107, 0, 0);
+    }
+}
+
+.hero-content .btn:not(.btn-secondary) {
+    animation: pulse 2s infinite;
+}
+
+/* Button icon support */
+.hero-content .btn i {
+    margin-right: 8px;
+    font-size: 1.2em;
+    vertical-align: middle;
+}
+
+/* Dark Overlay for Text Readability */
+.hero-bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55); /* Increased darkness for contrast */
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 20px;
+}
+
+.hero-content h1 {
+    font-size: 3.8rem;
+    color: white; 
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    margin-bottom: 15px;
+    animation: fadeInDown 1s var(--animation-delay) both;
+}
+
+.hero-content p {
+    font-size: 1.4rem;
+    color: #f0f0f0; 
+    margin-bottom: 30px;
+    animation: fadeInUp 1s calc(var(--animation-delay) + 0.3s) both;
+}
+
+/* ====================================
+   5. General Layout & Sections
+   ==================================== */
+.section-padding {
+    padding: 80px 5%;
+    background-color: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    margin-top: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Dark gradient backgrounds for different sections */
+.dark-gradient-bg {
+    background: linear-gradient(135deg, rgba(0, 187, 255, 0.97) 0%, rgba(18,18,18,0.97) 100%);
+    color: #fff;
+}
+
+.dark-gradient-subtle {
+    background: linear-gradient(135deg, rgba(26,35,126,0.08) 0%, rgba(18,18,18,0.08) 100%);
+}
+
+/* Section background variations */
+.about-section {
+    background: linear-gradient(135deg, rgba(26,35,126,0.05) 0%, rgba(18,18,18,0.05) 100%);
+}
+
+.projects-section {
+    background: linear-gradient(135deg, rgba(26,35,126,0.07) 0%, rgba(18,18,18,0.07) 100%);
+}
+
+.gallery-section {
+    background: linear-gradient(135deg, rgba(26,35,126,0.06) 0%, rgba(18,18,18,0.06) 100%);
+}
+
+.contact-section {
+    background: linear-gradient(135deg, rgba(26,35,126,0.04) 0%, rgba(18,18,18,0.04) 100%);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.title-underline {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+}
+.title-underline::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    height: 3px;
+    width: 60px;
+    background-color: var(--secondary-color);
+}
+
+/* Card Animation (Used in Projects/Gallery) */
+.card {
+    background: var(--soft-gradient);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transform: translateY(0);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    transform: translateY(-5px);
+}
+
+/* About Us Page Specific Styles */
+.about-card {
+    position: relative;
+    z-index: 1;
+}
+
+.about-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(63,81,181,0.05), rgba(255,152,0,0.05));
+    border-radius: 12px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+}
+
+.about-card:hover::before {
+    opacity: 1;
+}
+
+.about-card:hover img {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.about-card img {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ====================================
+   6. Contact Us Page (Special Animations)
+   ==================================== */
+.contact-form-container {
+    background: var(--soft-gradient);
+    padding: 50px;
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    animation: scaleIn 0.8s ease-out both; 
+}
+
+.form-group {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* Neat and Impressive Text Area/Input Styling */
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #c0c0c0;
+    border-radius: 10px;
+    font-size: 1rem;
+    background-color: white;
+    outline: none;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 15px rgba(63, 81, 181, 0.4);
+}
+
+/* Special Textarea Transition and Autosize */
+.form-group textarea {
+    resize: none; /* Controlled by JS for smooth resize */
+    min-height: 150px;
+    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.submit-btn {
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 15px 35px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 20px rgba(255, 152, 0, 0.5);
+    /* Button Hover Animation (Scale and Shadow) */
+    transform: scale(1);
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.submit-btn:hover {
+    background-color: #e68900;
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(255, 152, 0, 0.7);
+}
+
+/* ====================================
+   7. Generic Entrance Animations (for script.js)
+   ==================================== */
+.hidden {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.7s ease-out, transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Smoother spring animation */
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* ====================================
+   Map / Location styles
+   ==================================== */
+.map-container {
+    width: 100%;
+    max-width: 1100px;
+    height: 360px;
+    margin: 0 auto;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+.map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .map-container { height: 260px; }
+}

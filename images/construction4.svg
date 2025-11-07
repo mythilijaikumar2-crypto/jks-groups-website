@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#eceff1"/>
+  <g fill="#90caf9">
+    <rect x="90" y="210" width="1020" height="360" rx="12"/>
+  </g>
+  <text x="50%" y="70%" dominant-baseline="middle" text-anchor="middle" font-family="Poppins, sans-serif" font-size="44" fill="#0d47a1">Facade Installation — Detail</text>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#e8f5e9"/>
+  <g fill="#4caf50">
+    <rect x="60" y="180" width="1080" height="380" rx="14"/>
+  </g>
+  <text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" font-family="Poppins, sans-serif" font-size="44" fill="#1b5e20">Mid-Construction — Structural Frame</text>
+</svg>

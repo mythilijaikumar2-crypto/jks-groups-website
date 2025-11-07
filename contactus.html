@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JKS Group - Contact Us</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="alternate icon" href="images/favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .contact-form {
+            animation: slideInUp 0.5s ease-out;
+        }
+        @keyframes slideInUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="logo">
+                <a href="index.html" style="display: flex; align-items: center; gap: 10px;">
+                    <img src="images/logo.svg" alt="JKS Group Logo" style="height: 40px; width: auto;">
+                    <span style="font-size: 1.5rem; font-weight: 700; color: var(--primary-color);"><strong>JKS Group</strong></span>
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="aboutus.html">About Us</a>
+                <a href="projects.html">Projects</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contactus.html" class="active">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="section-padding contact-section" style="min-height: 100vh; padding-top: 150px;">
+        <div class="container">
+        <h2 class="title-underline" style="text-align: center; color: var(--primary-color);">Let's Start Building Together</h2>
+        
+        <div class="contact-form-container">
+            <form action="#" method="POST" class="contact-form">
+                <div class="form-group animate-on-scroll">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-group animate-on-scroll" data-aos-delay="200">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your professional email">
+                </div>
+                
+                <div class="form-group animate-on-scroll" data-aos-delay="400">
+                    <label for="subject">Subject / Inquiry Type</label>
+                    <input type="text" id="subject" name="subject" required placeholder="Project consultation, partnership, or general query">
+                </div>
+                
+                <div class="form-group animate-on-scroll" data-aos-delay="600">
+                    <label for="message">Your Detailed Message</label>
+                    <textarea id="message" name="message" required placeholder="Please describe your project or inquiry in detail..."></textarea>
+                </div>
+                
+                <div class="form-group animate-on-scroll" data-aos-delay="800" style="text-align: center;">
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Map showing office location -->
+        <div style="margin-top:30px; text-align:center;">
+            <h3 style="margin-bottom:10px; color:var(--primary-color);">Our Location</h3>
+            <p style="margin-bottom:12px;">Woraiur Tricht 620003</p>
+            <div class="map-container" style="max-width:900px; margin:0 auto;">
+                <iframe
+                    src="https://www.google.com/maps?q=Woraiur%20Tricht%20620003&output=embed"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    aria-label="Map showing Woraiur Tricht 620003"
+                ></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer style="background-color: var(--dark-text); color: white; padding: 40px 5%; text-align: center;">
+        <p>&copy; 2025 JKS Groups. All Rights Reserved.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

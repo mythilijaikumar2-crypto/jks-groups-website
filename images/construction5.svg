@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#fce4ec"/>
+  <g fill="#f48fb1">
+    <rect x="120" y="240" width="960" height="320" rx="12"/>
+  </g>
+  <text x="50%" y="68%" dominant-baseline="middle" text-anchor="middle" font-family="Poppins, sans-serif" font-size="44" fill="#880e4f">Interior Fit-Out</text>
+</svg>
